@@ -17,6 +17,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     APP_VERSION=${APP_VERSION} \
     PATH="/opt/venv/bin:$PATH"
 
+# Apply OS security patches that are newer than the base image
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* 
+
 # Run as an unprivileged user
 RUN groupadd --system app && useradd --system --gid app --no-create-home app
 WORKDIR /srv
