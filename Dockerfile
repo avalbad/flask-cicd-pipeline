@@ -16,7 +16,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     APP_VERSION=${APP_VERSION} \
     PATH="/opt/venv/bin:$PATH"
-#asdasdasd
 
 # Apply OS security patches that are newer than the base image
 RUN apt-get update \
